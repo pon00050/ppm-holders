@@ -5,6 +5,10 @@ on:
   schedule:
     - cron: "0 3 * * 2"
   workflow_dispatch:
+    inputs:
+      max_age_days:
+        description: "Fail when last_checked is older than this many days (default 9; -1 forces a failure to test the alert email)"
+        default: "9"
 permissions:
   contents: read
 jobs:
@@ -14,6 +18,7 @@ jobs:
       - name: Read live status
         env:
           STATUS_URL: https://pon00050.github.io/ppm-holders/status.json
+          MAX_AGE: ${{ inputs.max_age_days || '9' }}
         run: |
           python3 - <<'PY'
           import datetime, json, os, sys, urllib.request
@@ -22,7 +27,8 @@ jobs:
           age = (datetime.date.today() - last).days
           print("last_checked", last, "age_days", age, "needs_owner", s.get("needs_owner"))
           problems = []
-          if age > 9:
+          max_age = int(os.environ["MAX_AGE"])
+          if age > max_age:
               problems.append("not re-checked for %d days" % age)
           if s.get("needs_owner"):
               problems.append("needs owner: " + ", ".join(s["needs_owner"]))
