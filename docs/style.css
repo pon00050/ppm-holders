@@ -1,0 +1,26 @@
+:root{--bg:#fff;--fg:#1d1d1f;--mute:#5b5b66;--line:#e3e3e8;--acc:#1b5fb4;--mark:#fff3b0;--alert:#fdecea;--alert-fg:#8a1c12;--note:#f3f6fb}
+@media (prefers-color-scheme:dark){:root{--bg:#141417;--fg:#e9e9ee;--mute:#a2a2ad;--line:#2c2c33;--acc:#7fb0ff;--mark:#5a4b00;--alert:#3a1714;--alert-fg:#ffb4a9;--note:#1c2230}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+header{border-bottom:1px solid var(--line);padding:12px 16px}
+header .site{font-weight:700;color:var(--fg);text-decoration:none;margin-right:12px}
+nav{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:.92rem}
+nav a{color:var(--mute);text-decoration:none}nav a[aria-current]{color:var(--acc);font-weight:600}
+main{max-width:860px;margin:0 auto;padding:8px 16px 32px}
+h1{font-size:1.7rem;line-height:1.35;margin:24px 0 8px}h2{font-size:1.22rem;margin:32px 0 8px}
+a{color:var(--acc)}.lead{font-size:1.05rem}
+.src{font-size:.8rem;margin-left:6px;color:var(--mute)}
+.meta{font-size:.88rem;color:var(--mute)}
+blockquote.law{margin:12px 0;padding:12px 16px;border-left:4px solid var(--acc);background:var(--note);font-size:.95rem}
+mark{background:var(--mark);color:inherit;padding:0 2px}
+.note{background:var(--note);padding:4px 16px;border-radius:6px;margin:16px 0}
+.alert{background:var(--alert);color:var(--alert-fg);padding:10px 16px;border-radius:6px;margin:16px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:.85rem}
+table.postings td:nth-child(4),table.postings td:nth-child(5){white-space:nowrap}
+.lab-필수{font-weight:700}.lab-확인중{color:var(--mute)}
+ol.summary li{margin-bottom:8px}
+footer{border-top:1px solid var(--line);padding:12px 16px;font-size:.85rem;color:var(--mute);text-align:center}
+time.stale{color:#d0281b;font-weight:700}

@@ -1,0 +1,32 @@
+name: stale
+# Fails (so GitHub emails the owner) when the live site has not been re-checked for more than 9 days,
+# or when the weekly job left work for the owner (needs_owner). Read-only: fetches the live status.json.
+on:
+  schedule:
+    - cron: "0 3 * * 2"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read live status
+        env:
+          STATUS_URL: https://pon00050.github.io/ppm-holders/status.json
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os, sys, urllib.request
+          s = json.load(urllib.request.urlopen(os.environ["STATUS_URL"] + "?t=" + str(datetime.datetime.now().timestamp()), timeout=30))
+          last = datetime.date.fromisoformat(s["last_checked"])
+          age = (datetime.date.today() - last).days
+          print("last_checked", last, "age_days", age, "needs_owner", s.get("needs_owner"))
+          problems = []
+          if age > 9:
+              problems.append("not re-checked for %d days" % age)
+          if s.get("needs_owner"):
+              problems.append("needs owner: " + ", ".join(s["needs_owner"]))
+          if problems:
+              print("::error::" + "; ".join(problems))
+              sys.exit(1)
+          PY
